@@ -12,10 +12,16 @@ int main() {
         &dlclose
     );
 
-    
     if (handle == nullptr) {
         std::cout << "Library loading error" << std::endl;
     }
 
+    // APPEL de la création d'un objet Raylib
+
+    void *test = dlsym(handle.get(), "InitWindow");
+    if (test != NULL) {
+        std::cout << "Fonction loaded" << std::endl;
+    }
+    
     return 0;
 }

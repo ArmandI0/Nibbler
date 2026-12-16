@@ -5,5 +5,6 @@ class IDisplay
     public:
         virtual ~IDisplay() {}
         virtual int InitDisplay() = 0;
-        virtual int LoadTexture(std::string texture_path) = 0;
+        virtual int DrawDisplay() = 0;
+        virtual int CloseDisplay() = 0;
 };
