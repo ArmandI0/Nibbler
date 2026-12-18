@@ -1,2 +1,5 @@
 .vscode
 nibbler
+obj/
+vendor/
+*.so

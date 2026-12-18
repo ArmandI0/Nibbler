@@ -2,7 +2,7 @@
 #include <memory>
 #include <dlfcn.h>
 
-#define PATH_TO_RAYLIB "lib/raylib/src/libraylib.so"
+#define PATH_TO_RAYLIB "libs/lib_raylib.so"
 
 int main() {
 
@@ -13,15 +13,16 @@ int main() {
     );
 
     if (handle == nullptr) {
-        std::cout << "Library loading error" << std::endl;
+        std::cerr << "Library loading error: " << dlerror() << std::endl;
     }
 
     // APPEL de la création d'un objet Raylib
 
-    void *test = dlsym(handle.get(), "InitWindow");
+    void *test = dlsym(handle.get(), "GetDisplay");
     if (test != NULL) {
         std::cout << "Fonction loaded" << std::endl;
     }
+
     
     return 0;
 }

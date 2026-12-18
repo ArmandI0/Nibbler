@@ -2,7 +2,8 @@
 SRC_DIR			= src
 OBJ_DIR			= obj
 
-SRCS			= $(wildcard src/*.cpp)
+SRCS			= $(wildcard src/*.cpp libs/src/*.cpp) \
+
 				
 SRC				= $(SRCS)
 OBJS			= $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
@@ -10,9 +11,8 @@ D_OBJS			= mkdir -p $(@D)
 
 # -LIBS- #
 
-RAYLIB_DIR = lib/raylib
-RAYLIB     = $(RAYLIB_DIR)/src/libraylib.so
-
+RAYLIB_DIR 		= libs/raylib
+RAYLIB 			= libs/lib_raylib.so
 
 #-UTILS-#
 
@@ -33,13 +33,9 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
 $(NAME): 		$(OBJS)
 				@$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-$(RAYLIB_DIR):
-				@git clone --depth 1 https://github.com/raysan5/raylib.git $(RAYLIB_DIR)
-				echo "Raylib downloading..."
+$(RAYLIB):
+				$(MAKE) -C $(RAYLIB_DIR)
 
-$(RAYLIB): $(RAYLIB_DIR)
-				make -C $(RAYLIB_DIR)/src/ RAYLIPLATFORM=PLATFORM_DESKTOP RAYLIB_LIBTYPE=SHARED
-				echo "Raylib building..."
 clean:
 				@$(RMR) $(OBJ_DIR)
 
